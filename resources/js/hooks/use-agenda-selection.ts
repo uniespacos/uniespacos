@@ -113,6 +113,7 @@ interface UseAgendaSelectionProps {
     isEditMode: boolean;
     semanaVisivel: Date;
     userId?: number;
+    initialPublicoEstimado?: string;
 }
 
 export function resolverSituacaoInicialReserva(
@@ -144,7 +145,7 @@ export function resolverSituacaoInicialReserva(
     return SituacaoReserva.EM_ANALISE;
 }
 
-export function useAgendaSelection({ espaco, reserva, isEditMode, semanaVisivel, userId }: UseAgendaSelectionProps) {
+export function useAgendaSelection({ espaco, reserva, isEditMode, semanaVisivel, userId, initialPublicoEstimado }: UseAgendaSelectionProps) {
     const { t } = useTranslation();
     const hoje = useMemo(() => new Date(new Date().setHours(0, 0, 0, 0)), []);
     const semanaVisivelIso = format(semanaVisivel, 'yyyy-MM-dd');
@@ -186,7 +187,7 @@ export function useAgendaSelection({ espaco, reserva, isEditMode, semanaVisivel,
     const { data, setData, post, patch, processing, reset } = useForm<AgendaSelectionFormData>({
         titulo: reserva?.titulo ?? '',
         descricao: reserva?.descricao ?? '',
-        publico_estimado: reserva?.publico_estimado ?? '',
+        publico_estimado: reserva?.publico_estimado ?? initialPublicoEstimado ?? '',
         categoria: reserva?.categoria ?? '',
         data_inicial: reserva?.data_inicial ? parseDataLocal(reserva.data_inicial) : hoje,
         data_final: reserva?.data_final ? parseDataLocal(reserva.data_final) : addMonths(hoje, 1),
