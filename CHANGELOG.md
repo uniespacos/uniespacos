@@ -1,5 +1,32 @@
 # Changelog
 
+## [1.5.0-rc.129](https://github.com/uniespacos/uniespacos/compare/v1.5.0-rc.128...v1.5.0-rc.129) (2026-12-19)
+
+
+### Features
+
+* Resources de saída para User e Reserva (lista de permissão) ([534b4dc](https://github.com/uniespacos/uniespacos/commit/534b4dc1fc5f149f26ebb807329d0e8400749ac7))
+* toast para parâmetro de URL inválido e ConflictInfo alinhado ao backend ([4b33360](https://github.com/uniespacos/uniespacos/commit/4b333601247c87fb7ef742398218bf6a0c687280))
+
+
+### Bug Fixes
+
+* correções da auditoria de qualidade do backend (bugs, conflito único, jobs com retry, repositórios e LGPD) ([5d822e6](https://github.com/uniespacos/uniespacos/commit/5d822e6ddf22ab3a440711102bfbd3e28d2a1502))
+* edição de espaço não notifica gestores e efeitos saem da transação ([73b45d0](https://github.com/uniespacos/uniespacos/commit/73b45d0b6c3e85562d53890f620bed934f7835c7))
+* efeito pós-commit nunca faz o job reprocessar a reserva ([630405d](https://github.com/uniespacos/uniespacos/commit/630405d5f8465a15839b386f976fdcd39e93d990))
+* escopo institucional sem instituição nega acesso aos relatórios ([4b29f57](https://github.com/uniespacos/uniespacos/commit/4b29f5771a9be947bc4401356920acbbd1d190eb))
+* mensagem de erro ao usuário só repassa exceção de domínio ([ce8bdbe](https://github.com/uniespacos/uniespacos/commit/ce8bdbecf35587acc56f8495ae6cf7342a12352d))
+* modal de reserva deixa de expor telefone e dados internos do solicitante ([84aa79f](https://github.com/uniespacos/uniespacos/commit/84aa79f31bf71fc33fe5d9f058e70b75aa553bc5))
+* semana e filtros validados, agenda semanal única e listagem sem N+1 ([a09b6e4](https://github.com/uniespacos/uniespacos/commit/a09b6e49b16e0d423a6fbcde6ed558d58e85d703))
+* tipo ReservaSolicitante reflete o payload reduzido do solicitante ([8f1e563](https://github.com/uniespacos/uniespacos/commit/8f1e563581096bac1d8d5a8427ec08948af359ab))
+* Update*Request autoriza pela policy de update, não pela permissão de criar ([8e04754](https://github.com/uniespacos/uniespacos/commit/8e047548cc9288363f30768d355b73ccb8360b00))
+* ValidateReservationConflictsJob retenta erro transitório ([73f395a](https://github.com/uniespacos/uniespacos/commit/73f395acd3486e6c73f78ec63999e059c13696ac))
+
+
+### Performance Improvements
+
+* BaseNotification::via resolve o gestor único uma vez por notificação ([3c5baa4](https://github.com/uniespacos/uniespacos/commit/3c5baa457c6abc6670a14db638d6c4c331e08ac1))
+
 ## [1.5.0-rc.128](https://github.com/uniespacos/uniespacos/compare/v1.5.0-rc.127...v1.5.0-rc.128) (2026-11-21)
 
 
